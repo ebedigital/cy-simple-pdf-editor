@@ -1,21 +1,26 @@
-# CY Click-to-Edit PDF Editor V2
+# CY Click-to-Edit PDF V3
 
-Standalone web page for simple, click-to-edit text changes on *text-based* PDFs.
+Standalone web PDF editor for Combined Yachting and other PDFs. No Firebase/login required.
 
-## Use
-1. Open `index.html` in Chrome or host on GitHub Pages.
-2. Open a PDF, use Find for a label such as `Generator Operating Hours`.
-3. Click the **existing value** (e.g., the dash) on the PDF page itself.
-4. Type a replacement, review font size, then **Apply Change**.
-5. **Save Revised PDF** and inspect the exported copy before sharing.
+## What changed from V2
+- **Click blank Notes / Recommendations cells** on source-format CY inspection reports, based on table row alignment.
+- Add/change short notes and automatically fit text (with limited wrapping and font reduction) **inside each original row**.
+- Existing click-to-edit values, search, navigation, undo/redo, and Save Revised PDF remain.
+- For other PDFs without CY Notes table structure, existing text click-to-edit still works; blank cell detection may not.
 
-Supports multiple pages, zoom, Undo/Redo, and more than one changed text segment. Original PDF unchanged. No cloud backend.
+## Usage
+1. Open `index.html` in Chrome/Edge with internet access for PDF.js and pdf-lib CDN files.
+2. Open an inspection PDF. Navigate to a page and click a blank cell under **NOTES / RECOMMENDATIONS**.
+3. Type a short note in the right editor and click **Apply Change**.
+4. Click **Save Revised PDF**. Reopen and verify the exported file before sharing.
 
-## Important limitations
-- Works on PDFs that contain selectable text. Scanned PDFs need OCR and are not handled in V2.
-- The edited text is a visually matched replacement (Helvetica / Helvetica Bold); exact embedded/proprietary fonts cannot be guaranteed.
-- Existing PDF text remains recoverable under the visual cover: **not secure redaction**.
-- Replacement text can overlap neighboring columns if too long. Check the final PDF at 100% zoom before sending.
-- Rotated PDF pages are not supported.
-- Requires internet access for PDF.js and pdf-lib libraries loaded from cdnjs; does not upload user PDF to any backend.
-- This version is for minor text corrections, not extensive layout reflow or regulatory redaction.
+## Limitations / safety
+- This is a **visual overlay**, not true editing/removal of underlying PDF text and not secure redaction.
+- The editor detects rows using numbered tables and the `NOTES / RECOMMENDATIONS` column. Different or scanned PDF layouts may not work.
+- Long notes that cannot fit within the fixed original table row are **rejected**, not allowed to overlap other rows. Shorten the note or revise in the inspection authoring app.
+- Rotated PDF pages are unsupported, and output fonts are approximated with Helvetica.
+- The original PDF is not overwritten. No records are uploaded to a server.
+- Browser integration / export has not been certified against every PDF type.
+
+## GitHub Pages update
+Replace the `index.html` in the existing `cy-simple-pdf-editor` repository and push. No Firebase changes needed.
